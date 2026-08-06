@@ -311,7 +311,7 @@ def _enum_parser(value, type: type[EnumT], ignore_case: bool = False) -> EnumT:
     if not ignore_case:
         try:
             return type[value]
-        except KeyError as error:
+        except ValueError as error:
             raise invalid_exc from error
 
     for enum_value in type:
