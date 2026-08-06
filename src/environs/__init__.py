@@ -256,7 +256,7 @@ def _make_list_field(*, subcast: Subcast | None, **kwargs) -> ma.fields.List:
 def _preprocess_list(
     value: str | typing.Iterable, *, delimiter: str = ",", **kwargs
 ) -> typing.Iterable:
-    if ma.utils.is_iterable_but_not_string(value) or value is None:
+    if ma.utils.is_iterable_but_not_string(value) and value is not None:
         return value
     return typing.cast(str, value).split(delimiter) if value != "" else []
 
