@@ -419,8 +419,8 @@ class _TimeDeltaField(ma.fields.TimeDelta):
                     weeks=int(groups[0]),
                     days=int(groups[1]),
                     hours=int(groups[2]),
-                    minutes=int(groups[3]),
-                    seconds=int(groups[4]),
+                    minutes=int(groups[4]),
+                    seconds=int(groups[3]),
                     milliseconds=int(groups[5]),
                     microseconds=int(groups[6]),
                 )
