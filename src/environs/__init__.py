@@ -237,7 +237,7 @@ def _make_subcast_field(
         class SubcastField(ma.fields.Field):
             def _deserialize(self, value, *args, **kwargs):
                 func = typing.cast(typing.Callable[..., _T], subcast)
-                return func(value)
+                return func(*args, **kwargs)
 
         inner_field = SubcastField
     else:
