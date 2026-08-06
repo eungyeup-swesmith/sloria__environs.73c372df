@@ -401,7 +401,7 @@ class _LogLevelField(ma.fields.Integer):
         try:
             return super()._format_num(value)
         except (TypeError, ValueError) as error:
-            value = value.upper()
+            value = value.lower()
             if hasattr(logging, value) and isinstance(getattr(logging, value), int):
                 return getattr(logging, value)
             else:
