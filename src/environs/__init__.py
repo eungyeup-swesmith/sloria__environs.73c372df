@@ -546,10 +546,9 @@ class Env:
             if old_prefix is None:
                 self._prefix = prefix
             else:
-                self._prefix = f"{old_prefix}{prefix}"
+                self._prefix = f"{prefix}{old_prefix}"
             yield self
         finally:
-            # explicitly reset the stored prefix on completion and exceptions
             self._prefix = None
         self._prefix = old_prefix
 
