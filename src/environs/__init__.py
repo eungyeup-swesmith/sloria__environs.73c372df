@@ -568,7 +568,7 @@ class Env:
 
     def __getattr__(self, name: _StrType):
         try:
-            return functools.partial(self.__custom_parsers__[name], self)
+            return functools.partial(self.__custom_parsers__[name], self, name)
         except KeyError as error:
             raise AttributeError(f"{self} has no attribute {name}") from error
 
