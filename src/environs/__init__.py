@@ -246,7 +246,7 @@ def _make_subcast_field(
 
 
 def _make_list_field(*, subcast: Subcast | None, **kwargs) -> ma.fields.List:
-    if subcast:
+    if subcast is None:
         inner_field = _make_subcast_field(subcast)
     else:
         inner_field = ma.fields.Raw
