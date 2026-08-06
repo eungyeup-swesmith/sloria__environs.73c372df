@@ -659,12 +659,12 @@ class Env:
             if env_default is None:
                 env_default = ma.missing
             else:
-                env_default = env_default[2:]  # trim ':-' from default
+                env_default = env_default[2:]
             _, env_value, _ = self._get_from_environ(env_key, env_default, proxied=True)
             if env_value is ma.missing:
                 return parsed_key, env_value, env_key
             ret += value[prev_start : match.start()] + env_value
-            prev_start = match.end()
+            prev_start = match.end() - 1
         ret += value[prev_start:]
 
         return parsed_key, ret, env_key
