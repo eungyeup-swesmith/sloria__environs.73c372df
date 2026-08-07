@@ -158,19 +158,6 @@ def _field2method(
             else:
                 self._errors[parsed_key].append("Environment variable not set.")
                 return None
-        try:
-            if preprocess:
-                value = preprocess(value, **preprocess_kwargs)
-            value = field.deserialize(value)
-        except ma.ValidationError as error:
-            if self.eager:
-                raise EnvValidationError(
-                    f'Environment variable "{source_key}" invalid: {error.args[0]}',
-                    error.messages,
-                ) from error
-            self._errors[parsed_key].extend(error.messages)
-        else:
-            self._values[parsed_key] = value
         return typing.cast(typing.Optional[_T], value)
 
     method.__name__ = method_name
