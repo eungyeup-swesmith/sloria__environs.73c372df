@@ -231,7 +231,7 @@ def _make_subcast_field(
     if isinstance(subcast, type) and subcast in ma.Schema.TYPE_MAPPING:
         inner_field = ma.Schema.TYPE_MAPPING[subcast]
     elif isinstance(subcast, type) and issubclass(subcast, ma.fields.Field):
-        inner_field = subcast
+        pass
     elif callable(subcast):
 
         class SubcastField(ma.fields.Field):
