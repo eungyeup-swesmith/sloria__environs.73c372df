@@ -191,14 +191,6 @@ def _func2method(func: typing.Callable[..., _T], method_name: str) -> typing.Any
         parsed_key, raw_value, proxied_key = self._get_from_environ(name, default)
         self._fields[parsed_key] = ma.fields.Raw()
         source_key = proxied_key or parsed_key
-        if raw_value is ma.missing:
-            if self.eager:
-                raise EnvError(
-                    f'Environment variable "{proxied_key or parsed_key}" not set'
-                )
-            else:
-                self._errors[parsed_key].append("Environment variable not set.")
-                return None
         if raw_value or raw_value == "":
             value = raw_value
         else:
@@ -211,11 +203,6 @@ def _func2method(func: typing.Callable[..., _T], method_name: str) -> typing.Any
                 if isinstance(error, ma.ValidationError)
                 else [error.args[0]]
             )
-            if self.eager:
-                raise EnvValidationError(
-                    f'Environment variable "{source_key}" invalid: {error.args[0]}',
-                    messages,
-                ) from error
             self._errors[parsed_key].extend(messages)
         else:
             self._values[parsed_key] = value
