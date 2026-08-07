@@ -653,18 +653,6 @@ class Env:
     def _expand_vars(self, parsed_key, value):
         ret = ""
         prev_start = 0
-        for match in _EXPANDED_VAR_PATTERN.finditer(value):
-            env_key = match.group(1)
-            env_default = match.group(2)
-            if env_default is None:
-                env_default = ma.missing
-            else:
-                env_default = env_default[2:]  # trim ':-' from default
-            _, env_value, _ = self._get_from_environ(env_key, env_default, proxied=True)
-            if env_value is ma.missing:
-                return parsed_key, env_value, env_key
-            ret += value[prev_start : match.start()] + env_value
-            prev_start = match.end()
         ret += value[prev_start:]
 
         return parsed_key, ret, env_key
