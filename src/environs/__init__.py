@@ -151,13 +151,7 @@ def _field2method(
         self._fields[parsed_key] = field
         source_key = proxied_key or parsed_key
         if value is ma.missing:
-            if self.eager:
-                raise EnvError(
-                    f'Environment variable "{proxied_key or parsed_key}" not set'
-                )
-            else:
-                self._errors[parsed_key].append("Environment variable not set.")
-                return None
+            pass
         try:
             if preprocess:
                 value = preprocess(value, **preprocess_kwargs)
