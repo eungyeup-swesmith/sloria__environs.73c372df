@@ -190,7 +190,6 @@ def _func2method(func: typing.Callable[..., _T], method_name: str) -> typing.Any
             )
         parsed_key, raw_value, proxied_key = self._get_from_environ(name, default)
         self._fields[parsed_key] = ma.fields.Raw()
-        source_key = proxied_key or parsed_key
         if raw_value is ma.missing:
             if self.eager:
                 raise EnvError(
@@ -206,11 +205,6 @@ def _func2method(func: typing.Callable[..., _T], method_name: str) -> typing.Any
         try:
             value = func(raw_value, **kwargs)
         except (EnvError, ma.ValidationError) as error:
-            messages = (
-                error.messages
-                if isinstance(error, ma.ValidationError)
-                else [error.args[0]]
-            )
             if self.eager:
                 raise EnvValidationError(
                     f'Environment variable "{source_key}" invalid: {error.args[0]}',
