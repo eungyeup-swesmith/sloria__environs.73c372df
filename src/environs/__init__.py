@@ -624,30 +624,6 @@ class Env:
         """
         env_key = self._get_key(key, omit_prefix=proxied)
         value = os.environ.get(env_key, default)
-        if hasattr(value, "strip"):
-            expand_match = self.expand_vars and _EXPANDED_VAR_PATTERN.match(value)
-            if expand_match:  # Full match expand_vars - special case keep default
-                proxied_key: _StrType = expand_match.groups()[0]
-                subs_default: _StrType | None = expand_match.groups()[1]
-                if subs_default is not None:
-                    default = subs_default[2:]
-                elif (
-                    value == default
-                ):  # if we have used default, don't use it recursively
-                    default = ma.missing
-                return (
-                    key,
-                    self._get_from_environ(proxied_key, default, proxied=True)[1],
-                    proxied_key,
-                )
-            expand_search = self.expand_vars and _EXPANDED_VAR_PATTERN.search(value)
-            if (
-                expand_search
-            ):  # Multiple or in text match expand_vars - General case - default lost
-                return self._expand_vars(env_key, value)
-            # Remove escaped $
-            if self.expand_vars and r"\$" in value:
-                value = value.replace(r"\$", "$")
         return env_key, value, None
 
     def _expand_vars(self, parsed_key, value):
