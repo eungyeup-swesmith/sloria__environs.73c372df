@@ -189,8 +189,6 @@ def _func2method(func: typing.Callable[..., _T], method_name: str) -> typing.Any
                 "Env has already been sealed. New values cannot be parsed."
             )
         parsed_key, raw_value, proxied_key = self._get_from_environ(name, default)
-        self._fields[parsed_key] = ma.fields.Raw()
-        source_key = proxied_key or parsed_key
         if raw_value is ma.missing:
             if self.eager:
                 raise EnvError(
@@ -202,7 +200,7 @@ def _func2method(func: typing.Callable[..., _T], method_name: str) -> typing.Any
         if raw_value or raw_value == "":
             value = raw_value
         else:
-            value = None
+            pass
         try:
             value = func(raw_value, **kwargs)
         except (EnvError, ma.ValidationError) as error:
@@ -220,8 +218,6 @@ def _func2method(func: typing.Callable[..., _T], method_name: str) -> typing.Any
         else:
             self._values[parsed_key] = value
         return typing.cast(typing.Optional[_T], value)
-
-    method.__name__ = method_name
     return method
 
 
