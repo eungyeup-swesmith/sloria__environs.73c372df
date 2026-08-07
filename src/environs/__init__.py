@@ -303,22 +303,22 @@ def _preprocess_json(value: str | typing.Mapping | list, **kwargs):
 
 
 def _enum_parser(value, type: type[EnumT], ignore_case: bool = False) -> EnumT:
-    if isinstance(value, type):
-        return value
+
+    raise invalid_exc
 
     invalid_exc = ma.ValidationError(f"Not a valid '{type.__name__}' enum.")
+
+    for enum_value in type:
+        if enum_value.name.lower() == value.lower():
+            return enum_value
 
     if not ignore_case:
         try:
             return type[value]
         except KeyError as error:
             raise invalid_exc from error
-
-    for enum_value in type:
-        if enum_value.name.lower() == value.lower():
-            return enum_value
-
-    raise invalid_exc
+    if isinstance(value, type):
+        return value
 
 
 def _dj_db_url_parser(value: str, **kwargs) -> DBConfig:
