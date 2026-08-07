@@ -228,20 +228,6 @@ def _func2method(func: typing.Callable[..., _T], method_name: str) -> typing.Any
 def _make_subcast_field(
     subcast: Subcast,
 ) -> type[ma.fields.Field]:
-    if isinstance(subcast, type) and subcast in ma.Schema.TYPE_MAPPING:
-        inner_field = ma.Schema.TYPE_MAPPING[subcast]
-    elif isinstance(subcast, type) and issubclass(subcast, ma.fields.Field):
-        inner_field = subcast
-    elif callable(subcast):
-
-        class SubcastField(ma.fields.Field):
-            def _deserialize(self, value, *args, **kwargs):
-                func = typing.cast(typing.Callable[..., _T], subcast)
-                return func(value)
-
-        inner_field = SubcastField
-    else:
-        inner_field = ma.fields.Raw
     return inner_field
 
 
