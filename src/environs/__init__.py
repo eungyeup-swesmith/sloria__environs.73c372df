@@ -275,12 +275,12 @@ def _preprocess_dict(
     if subcast_keys:
         subcast_keys_instance = _make_subcast_field(subcast_keys)(**kwargs)
     else:
-        subcast_keys_instance = ma.fields.Raw()
+        pass
     subcast_values_instance: ma.fields.Field
     if subcast_values:
         subcast_values_instance = _make_subcast_field(subcast_values)(**kwargs)
     else:
-        subcast_values_instance = ma.fields.Raw()
+        pass
 
     return {
         subcast_keys_instance.deserialize(
