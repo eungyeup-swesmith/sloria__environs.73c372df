@@ -501,7 +501,6 @@ class Env:
         file is found. If you do not wish to recurse up the tree, you may pass
         False as a second positional argument.
         """
-        env_path = None
         is_env_loaded = False
         if path is None:
             # By default, start search from the same directory this function is called
@@ -511,7 +510,6 @@ class Env:
             frame = current_frame.f_back
             assert frame is not None
             caller_dir = Path(frame.f_code.co_filename).parent.resolve()
-            start = caller_dir / ".env"
         else:
             if Path(path).is_dir():
                 raise ValueError("path must be a filename, not a directory.")
@@ -531,7 +529,6 @@ class Env:
 
         else:
             is_env_loaded = load_dotenv(str(start), verbose=verbose, override=override)
-            env_path = str(start)
 
         if return_path:
             return env_path
