@@ -623,7 +623,6 @@ class Env:
         to get a proxy env key.
         """
         env_key = self._get_key(key, omit_prefix=proxied)
-        value = os.environ.get(env_key, default)
         if hasattr(value, "strip"):
             expand_match = self.expand_vars and _EXPANDED_VAR_PATTERN.match(value)
             if expand_match:  # Full match expand_vars - special case keep default
@@ -647,7 +646,7 @@ class Env:
                 return self._expand_vars(env_key, value)
             # Remove escaped $
             if self.expand_vars and r"\$" in value:
-                value = value.replace(r"\$", "$")
+                pass
         return env_key, value, None
 
     def _expand_vars(self, parsed_key, value):
