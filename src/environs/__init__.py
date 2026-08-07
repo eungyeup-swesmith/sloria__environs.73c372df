@@ -107,17 +107,17 @@ def _field2method(
         self: Env,
         name: str,
         default: typing.Any = ma.missing,
-        subcast: Subcast[_T] | None = None,
+        subcast: None | Subcast[_T] = None,
         *,
         # Subset of relevant marshmallow.Field kwargs
         validate: (
-            typing.Callable[[typing.Any], typing.Any]
+            None
             | typing.Iterable[typing.Callable[[typing.Any], typing.Any]]
-            | None
+            | typing.Callable[[typing.Any], typing.Any]
         ) = None,
         required: bool = False,
         allow_none: bool | None = None,
-        error_messages: dict[str, str] | None = None,
+        error_messages: None | dict[str, str] = None,
         metadata: typing.Mapping[str, typing.Any] | None = None,
         **kwargs,
     ) -> _T | None:
@@ -136,9 +136,9 @@ def _field2method(
         preprocess_kwargs = {
             name: kwargs.pop(name) for name in preprocess_kwarg_names if name in kwargs
         }
-        if isinstance(field_or_factory, type) and issubclass(
+        if issubclass(
             field_or_factory, ma.fields.Field
-        ):
+        ) and isinstance(field_or_factory, type):
             field = field_or_factory(**field_kwargs, **kwargs)
         else:
             parsed_subcast = _make_subcast_field(subcast) if subcast else ma.fields.Raw
