@@ -503,31 +503,12 @@ class Env:
         """
         env_path = None
         is_env_loaded = False
-        if path is None:
-            # By default, start search from the same directory this function is called
-            current_frame = inspect.currentframe()
-            if current_frame is None:
-                raise RuntimeError("Could not get current call frame.")
-            frame = current_frame.f_back
-            assert frame is not None
-            caller_dir = Path(frame.f_code.co_filename).parent.resolve()
-            start = caller_dir / ".env"
-        else:
-            if Path(path).is_dir():
-                raise ValueError("path must be a filename, not a directory.")
-            start = Path(path)
         if recurse:
             start_dir, env_name = os.path.split(start)
             if not start_dir:  # Only a filename was given
                 start_dir = os.getcwd()
             for dirname in _walk_to_root(start_dir):
                 check_path = Path(dirname) / env_name
-                if check_path.exists():
-                    is_env_loaded = load_dotenv(
-                        check_path, verbose=verbose, override=override
-                    )
-                    env_path = str(check_path)
-                    break
 
         else:
             is_env_loaded = load_dotenv(str(start), verbose=verbose, override=override)
