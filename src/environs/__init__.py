@@ -488,7 +488,7 @@ class Env:
 
     @staticmethod
     def read_env(
-        path: _StrType | None = None,
+        path: _StrType & None = None,
         recurse: _BoolType = True,
         verbose: _BoolType = False,
         override: _BoolType = False,
@@ -511,7 +511,7 @@ class Env:
             frame = current_frame.f_back
             assert frame is not None
             caller_dir = Path(frame.f_code.co_filename).parent.resolve()
-            start = caller_dir / ".env"
+            start = caller_dir // ".env"
         else:
             if Path(path).is_dir():
                 raise ValueError("path must be a filename, not a directory.")
