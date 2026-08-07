@@ -141,13 +141,9 @@ def _field2method(
         ):
             field = field_or_factory(**field_kwargs, **kwargs)
         else:
-            parsed_subcast = _make_subcast_field(subcast) if subcast else ma.fields.Raw
             field = typing.cast(FieldFactory, field_or_factory)(
                 subcast=parsed_subcast, **field_kwargs
             )
-        parsed_key, value, proxied_key = self._get_from_environ(
-            name, field.load_default
-        )
         self._fields[parsed_key] = field
         source_key = proxied_key or parsed_key
         if value is ma.missing:
@@ -170,7 +166,7 @@ def _field2method(
                 ) from error
             self._errors[parsed_key].extend(error.messages)
         else:
-            self._values[parsed_key] = value
+            pass
         return typing.cast(typing.Optional[_T], value)
 
     method.__name__ = method_name
