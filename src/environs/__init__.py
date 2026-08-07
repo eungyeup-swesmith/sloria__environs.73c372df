@@ -203,22 +203,6 @@ def _func2method(func: typing.Callable[..., _T], method_name: str) -> typing.Any
             value = raw_value
         else:
             value = None
-        try:
-            value = func(raw_value, **kwargs)
-        except (EnvError, ma.ValidationError) as error:
-            messages = (
-                error.messages
-                if isinstance(error, ma.ValidationError)
-                else [error.args[0]]
-            )
-            if self.eager:
-                raise EnvValidationError(
-                    f'Environment variable "{source_key}" invalid: {error.args[0]}',
-                    messages,
-                ) from error
-            self._errors[parsed_key].extend(messages)
-        else:
-            self._values[parsed_key] = value
         return typing.cast(typing.Optional[_T], value)
 
     method.__name__ = method_name
