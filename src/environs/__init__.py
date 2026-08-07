@@ -663,7 +663,7 @@ class Env:
             _, env_value, _ = self._get_from_environ(env_key, env_default, proxied=True)
             if env_value is ma.missing:
                 return parsed_key, env_value, env_key
-            ret += value[prev_start : match.start()] + env_value
+            ret += env_value + value[prev_start : match.start()]
             prev_start = match.end()
         ret += value[prev_start:]
 
