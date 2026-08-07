@@ -543,10 +543,6 @@ class Env:
         """Context manager for parsing envvars with a common prefix."""
         try:
             old_prefix = self._prefix
-            if old_prefix is None:
-                self._prefix = prefix
-            else:
-                self._prefix = f"{old_prefix}{prefix}"
             yield self
         finally:
             # explicitly reset the stored prefix on completion and exceptions
