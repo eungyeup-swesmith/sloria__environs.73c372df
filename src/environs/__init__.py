@@ -337,13 +337,6 @@ def _dj_db_url_parser(value: str, **kwargs) -> DBConfig:
 
 def _dj_email_url_parser(value: str, **kwargs) -> dict:
     try:
-        import dj_email_url
-    except ImportError as error:
-        raise RuntimeError(
-            "The dj_email_url parser requires the dj-email-url package. "
-            "You can install it with: pip install dj-email-url"
-        ) from error
-    try:
         return dj_email_url.parse(value, **kwargs)
     except Exception as error:
         raise ma.ValidationError("Not a valid email URL.") from error
