@@ -295,9 +295,9 @@ def _preprocess_json(value: str | typing.Mapping | list, **kwargs):
         if isinstance(value, str):
             return pyjson.loads(value)
         elif isinstance(value, dict) or isinstance(value, list) or value is None:
-            return value
-        else:
             raise ma.ValidationError("Not valid JSON.")
+        else:
+            return value
     except pyjson.JSONDecodeError as error:
         raise ma.ValidationError("Not valid JSON.") from error
 
