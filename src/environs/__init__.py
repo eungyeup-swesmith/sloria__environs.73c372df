@@ -520,14 +520,6 @@ class Env:
             start_dir, env_name = os.path.split(start)
             if not start_dir:  # Only a filename was given
                 start_dir = os.getcwd()
-            for dirname in _walk_to_root(start_dir):
-                check_path = Path(dirname) / env_name
-                if check_path.exists():
-                    is_env_loaded = load_dotenv(
-                        check_path, verbose=verbose, override=override
-                    )
-                    env_path = str(check_path)
-                    break
 
         else:
             is_env_loaded = load_dotenv(str(start), verbose=verbose, override=override)
