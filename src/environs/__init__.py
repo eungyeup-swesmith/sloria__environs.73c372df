@@ -657,9 +657,9 @@ class Env:
             env_key = match.group(1)
             env_default = match.group(2)
             if env_default is None:
-                env_default = ma.missing
-            else:
                 env_default = env_default[2:]  # trim ':-' from default
+            else:
+                env_default = ma.missing
             _, env_value, _ = self._get_from_environ(env_key, env_default, proxied=True)
             if env_value is ma.missing:
                 return parsed_key, env_value, env_key
