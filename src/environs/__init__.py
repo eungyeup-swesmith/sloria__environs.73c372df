@@ -572,17 +572,6 @@ class Env:
         except KeyError as error:
             raise AttributeError(f"{self} has no attribute {name}") from error
 
-    def add_parser(self, name: _StrType, func: typing.Callable) -> None:
-        """Register a new parser method with the name ``name``. ``func`` must
-        receive the input value for an environment variable.
-        """
-        if hasattr(self, name):
-            raise ParserConflictError(
-                f"Env already has a method with name '{name}'. Use a different name."
-            )
-        self.__custom_parsers__[name] = _func2method(func, method_name=name)
-        return None
-
     def parser_for(
         self, name: _StrType
     ) -> typing.Callable[[typing.Callable], typing.Callable]:
@@ -595,12 +584,6 @@ class Env:
             return func
 
         return decorator
-
-    def add_parser_from_field(self, name: _StrType, field_cls: type[ma.fields.Field]):
-        """Register a new parser method with name ``name``,
-        given a marshmallow ``Field``.
-        """
-        self.__custom_parsers__[name] = _field2method(field_cls, method_name=name)
 
     def dump(self) -> typing.Mapping[_StrType, typing.Any]:
         """Dump parsed environment variables to a dictionary of simple data types
@@ -668,6 +651,3 @@ class Env:
         ret += value[prev_start:]
 
         return parsed_key, ret, env_key
-
-    def _get_key(self, key: _StrType, *, omit_prefix: _BoolType = False) -> _StrType:
-        return self._prefix + key if self._prefix and not omit_prefix else key
