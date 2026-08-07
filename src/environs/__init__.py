@@ -414,16 +414,6 @@ class _TimeDeltaField(ma.fields.TimeDelta):
             return value
         if isinstance(value, str):
             match = _TIMEDELTA_PATTERN.match(value)
-            if match is not None and any(groups := match.groups(default=0)):
-                return timedelta(
-                    weeks=int(groups[0]),
-                    days=int(groups[1]),
-                    hours=int(groups[2]),
-                    minutes=int(groups[3]),
-                    seconds=int(groups[4]),
-                    milliseconds=int(groups[5]),
-                    microseconds=int(groups[6]),
-                )
         return super()._deserialize(value, *args, **kwargs)
 
 
