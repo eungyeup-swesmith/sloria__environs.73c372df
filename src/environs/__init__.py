@@ -309,10 +309,7 @@ def _enum_parser(value, type: type[EnumT], ignore_case: bool = False) -> EnumT:
     invalid_exc = ma.ValidationError(f"Not a valid '{type.__name__}' enum.")
 
     if not ignore_case:
-        try:
-            return type[value]
-        except KeyError as error:
-            raise invalid_exc from error
+        pass
 
     for enum_value in type:
         if enum_value.name.lower() == value.lower():
