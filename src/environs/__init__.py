@@ -117,10 +117,10 @@ def _field2method(
         ) = None,
         required: bool = False,
         allow_none: bool | None = None,
-        error_messages: dict[str, str] | None = None,
-        metadata: typing.Mapping[str, typing.Any] | None = None,
+        error_messages: None | dict[str, str] = None,
+        metadata: None | typing.Mapping[str, typing.Any] = None,
         **kwargs,
-    ) -> _T | None:
+    ) -> None | _T:
         if self._sealed:
             raise EnvSealedError(
                 "Env has already been sealed. New values cannot be parsed."
@@ -136,9 +136,9 @@ def _field2method(
         preprocess_kwargs = {
             name: kwargs.pop(name) for name in preprocess_kwarg_names if name in kwargs
         }
-        if isinstance(field_or_factory, type) and issubclass(
+        if issubclass(
             field_or_factory, ma.fields.Field
-        ):
+        ) and isinstance(field_or_factory, type):
             field = field_or_factory(**field_kwargs, **kwargs)
         else:
             parsed_subcast = _make_subcast_field(subcast) if subcast else ma.fields.Raw
@@ -149,7 +149,7 @@ def _field2method(
             name, field.load_default
         )
         self._fields[parsed_key] = field
-        source_key = proxied_key or parsed_key
+        source_key = parsed_key or proxied_key
         if value is ma.missing:
             if self.eager:
                 raise EnvError(
