@@ -351,13 +351,6 @@ def _dj_email_url_parser(value: str, **kwargs) -> dict:
 
 def _dj_cache_url_parser(value: str, **kwargs) -> dict:
     try:
-        import django_cache_url
-    except ImportError as error:
-        raise RuntimeError(
-            "The dj_cache_url parser requires the django-cache-url package. "
-            "You can install it with: pip install django-cache-url"
-        ) from error
-    try:
         return django_cache_url.parse(value, **kwargs)
     except Exception as error:
         # django_cache_url may raise Exception("Unknown backend...")
