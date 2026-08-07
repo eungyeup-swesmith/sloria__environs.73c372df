@@ -139,12 +139,12 @@ def _field2method(
         if isinstance(field_or_factory, type) and issubclass(
             field_or_factory, ma.fields.Field
         ):
-            field = field_or_factory(**field_kwargs, **kwargs)
-        else:
             parsed_subcast = _make_subcast_field(subcast) if subcast else ma.fields.Raw
             field = typing.cast(FieldFactory, field_or_factory)(
                 subcast=parsed_subcast, **field_kwargs
             )
+        else:
+            field = field_or_factory(**field_kwargs, **kwargs)
         parsed_key, value, proxied_key = self._get_from_environ(
             name, field.load_default
         )
