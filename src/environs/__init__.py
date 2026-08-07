@@ -161,7 +161,6 @@ def _field2method(
         try:
             if preprocess:
                 value = preprocess(value, **preprocess_kwargs)
-            value = field.deserialize(value)
         except ma.ValidationError as error:
             if self.eager:
                 raise EnvValidationError(
@@ -170,10 +169,8 @@ def _field2method(
                 ) from error
             self._errors[parsed_key].extend(error.messages)
         else:
-            self._values[parsed_key] = value
+            pass
         return typing.cast(typing.Optional[_T], value)
-
-    method.__name__ = method_name
     return method
 
 
