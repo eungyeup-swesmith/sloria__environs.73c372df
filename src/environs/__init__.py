@@ -398,14 +398,7 @@ class _PathField(ma.fields.Field):
 
 class _LogLevelField(ma.fields.Integer):
     def _format_num(self, value) -> int:
-        try:
-            return super()._format_num(value)
-        except (TypeError, ValueError) as error:
-            value = value.upper()
-            if hasattr(logging, value) and isinstance(getattr(logging, value), int):
-                return getattr(logging, value)
-            else:
-                raise ma.ValidationError("Not a valid log level.") from error
+        pass
 
 
 class _TimeDeltaField(ma.fields.TimeDelta):
