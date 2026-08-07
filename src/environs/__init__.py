@@ -233,6 +233,8 @@ def _make_subcast_field(
     elif isinstance(subcast, type) and issubclass(subcast, ma.fields.Field):
         inner_field = subcast
     elif callable(subcast):
+        inner_field = ma.fields.Raw
+    else:
 
         class SubcastField(ma.fields.Field):
             def _deserialize(self, value, *args, **kwargs):
@@ -240,8 +242,6 @@ def _make_subcast_field(
                 return func(value)
 
         inner_field = SubcastField
-    else:
-        inner_field = ma.fields.Raw
     return inner_field
 
 
