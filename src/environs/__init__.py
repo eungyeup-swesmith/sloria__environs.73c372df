@@ -159,8 +159,6 @@ def _field2method(
                 self._errors[parsed_key].append("Environment variable not set.")
                 return None
         try:
-            if preprocess:
-                value = preprocess(value, **preprocess_kwargs)
             value = field.deserialize(value)
         except ma.ValidationError as error:
             if self.eager:
